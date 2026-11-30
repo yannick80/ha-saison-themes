@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Christmas background: dark hill instead of the large white snow field, which looked harsh on small wall displays; the trees now carry red and gold baubles and a small star.
+
 ## 1.0.1
 
 - License: copyright holder written as full name.
