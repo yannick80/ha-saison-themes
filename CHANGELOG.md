@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+- Seasonal themes: card border color set explicitly for light and dark mode. On wall displays with an older built-in browser (Shelly Wall Display X2i) cards no longer get a bright white frame; elsewhere nothing changes visually.
+
 ## 1.0.2
 
 - Christmas background: dark hill instead of the large white snow field, which looked harsh on small wall displays; the trees now carry red and gold baubles and a small star.
