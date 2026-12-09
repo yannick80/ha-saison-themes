@@ -1,8 +1,12 @@
 # Changelog
 
+## 1.0.4
+
+- All themes, including the standard theme: divider, outline and shadow colors set as rgba(). Home Assistant ships these as 8-digit hex colors, whose transparency the WebView on Shelly Wall Displays (X2i, XL) ignores, so dividers and outlines showed up opaque. Values are Home Assistant's own defaults; other devices look the same as before.
+
 ## 1.0.3
 
-- Seasonal themes: card border color set explicitly for light and dark mode. On wall displays with an older built-in browser (Shelly Wall Display X2i) cards no longer get a bright white frame; elsewhere nothing changes visually.
+- Seasonal themes: card border color set explicitly as rgba() for light and dark mode, so cards on Shelly Wall Displays no longer get a bright white frame; elsewhere nothing changes visually.
 
 ## 1.0.2
 

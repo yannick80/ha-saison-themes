@@ -21,12 +21,27 @@ from .const import (
 )
 from .logic import merged_options
 
-# Card border colors, set explicitly per mode. Home Assistant derives the
-# border from --divider-color; when an older embedded browser (e.g. the
-# Shelly Wall Display X2i) does not pick that variable up, the border falls
-# back to a near-white #e0e0e0, which draws a harsh frame on dark cards.
-CARD_BORDER_LIGHT = "rgba(0, 0, 0, 0.12)"
-CARD_BORDER_DARK = "rgba(225, 225, 225, 0.12)"
+# Transparent colors written as rgba(). Home Assistant's build ships its own
+# defaults for these as 8-digit hex (e.g. #e1e1e11f), and the WebView on the
+# Shelly Wall Displays drops the alpha of that format: dividers, outlines and
+# card borders turn opaque. Theme values reach the page unchanged, so the
+# same colors given as rgba() render as intended. The values are HA's own.
+RGBA_FIXES: dict[str, dict[str, str]] = {
+    "light": {
+        "ha-card-border-color": "rgba(0, 0, 0, 0.12)",
+        "divider-color": "rgba(0, 0, 0, 0.12)",
+        "outline-color": "rgba(0, 0, 0, 0.12)",
+        "outline-hover-color": "rgba(0, 0, 0, 0.24)",
+        "shadow-color": "rgba(0, 0, 0, 0.16)",
+    },
+    "dark": {
+        "ha-card-border-color": "rgba(225, 225, 225, 0.12)",
+        "divider-color": "rgba(225, 225, 225, 0.12)",
+        "outline-color": "rgba(225, 225, 225, 0.12)",
+        "outline-hover-color": "rgba(225, 225, 225, 0.24)",
+        "shadow-color": "rgba(0, 0, 0, 0.48)",
+    },
+}
 
 # Everything except the primary color, which comes from the options.
 _STYLES: dict[str, dict[str, Any]] = {
@@ -101,7 +116,10 @@ def build_themes(options: dict[str, Any]) -> dict[str, dict[str, Any]]:
         THEME_NAMES[SEASON_STANDARD]: {
             "primary-color": rgb_to_hex(opts[CONF_GENERAL][CONF_COLOR]),
             "accent-color": "#FF9800",
-            "modes": {"light": {}, "dark": {}},
+            "modes": {
+                "light": {**RGBA_FIXES["light"]},
+                "dark": {**RGBA_FIXES["dark"]},
+            },
         }
     }
     for season, style in _STYLES.items():
@@ -118,12 +136,12 @@ def build_themes(options: dict[str, Any]) -> dict[str, dict[str, Any]]:
                 "light": {
                     "ha-card-background": style["card_light"],
                     "primary-text-color": style["text_light"],
-                    "ha-card-border-color": CARD_BORDER_LIGHT,
+                    **RGBA_FIXES["light"],
                 },
                 "dark": {
                     "ha-card-background": style["card_dark"],
                     "primary-background-color": style["bg_dark"],
-                    "ha-card-border-color": CARD_BORDER_DARK,
+                    **RGBA_FIXES["dark"],
                 },
             },
         }

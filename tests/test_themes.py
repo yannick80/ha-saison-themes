@@ -2,29 +2,36 @@
 
 from __future__ import annotations
 
+import re
+
 import yaml
 
-from saison_themes.const import SEASON_STANDARD, THEME_NAMES
-from saison_themes.themes import (
-    CARD_BORDER_DARK,
-    CARD_BORDER_LIGHT,
-    build_themes,
-    render_themes_yaml,
-)
+from saison_themes.themes import RGBA_FIXES, build_themes, render_themes_yaml
+
+HEX8 = re.compile(r"#[0-9a-fA-F]{8}\b|#[0-9a-fA-F]{4}\b")
 
 
-def test_seasonal_themes_set_card_border_color_per_mode() -> None:
-    """Every seasonal theme sets the card border explicitly in both modes."""
+def test_every_theme_sets_rgba_fixes_in_both_modes() -> None:
+    """All themes, the standard one included, carry the rgba colors per mode."""
     themes = build_themes({})
-    seasonal = {
-        name: theme
-        for name, theme in themes.items()
-        if name != THEME_NAMES[SEASON_STANDARD]
-    }
-    assert seasonal
-    for theme in seasonal.values():
-        assert theme["modes"]["light"]["ha-card-border-color"] == CARD_BORDER_LIGHT
-        assert theme["modes"]["dark"]["ha-card-border-color"] == CARD_BORDER_DARK
+    assert len(themes) > 1
+    for name, theme in themes.items():
+        for mode in ("light", "dark"):
+            for key, value in RGBA_FIXES[mode].items():
+                assert theme["modes"][mode][key] == value, (name, mode, key)
+
+
+def test_fixes_cover_card_border_and_divider() -> None:
+    """The colors seen opaque on the wall displays are all covered."""
+    for mode in ("light", "dark"):
+        assert {"ha-card-border-color", "divider-color", "outline-color"} <= set(
+            RGBA_FIXES[mode]
+        )
+
+
+def test_no_hex_colors_with_alpha() -> None:
+    """Transparent colors are never written as #RRGGBBAA or #RGBA."""
+    assert not HEX8.search(render_themes_yaml({}))
 
 
 def test_rendered_yaml_round_trips() -> None:
