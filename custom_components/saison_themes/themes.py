@@ -21,6 +21,13 @@ from .const import (
 )
 from .logic import merged_options
 
+# Card border colors, set explicitly per mode. Home Assistant derives the
+# border from --divider-color; when an older embedded browser (e.g. the
+# Shelly Wall Display X2i) does not pick that variable up, the border falls
+# back to a near-white #e0e0e0, which draws a harsh frame on dark cards.
+CARD_BORDER_LIGHT = "rgba(0, 0, 0, 0.12)"
+CARD_BORDER_DARK = "rgba(225, 225, 225, 0.12)"
+
 # Everything except the primary color, which comes from the options.
 _STYLES: dict[str, dict[str, Any]] = {
     SEASON_HALLOWEEN: {
@@ -111,10 +118,12 @@ def build_themes(options: dict[str, Any]) -> dict[str, dict[str, Any]]:
                 "light": {
                     "ha-card-background": style["card_light"],
                     "primary-text-color": style["text_light"],
+                    "ha-card-border-color": CARD_BORDER_LIGHT,
                 },
                 "dark": {
                     "ha-card-background": style["card_dark"],
                     "primary-background-color": style["bg_dark"],
+                    "ha-card-border-color": CARD_BORDER_DARK,
                 },
             },
         }
