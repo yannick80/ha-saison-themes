@@ -43,6 +43,15 @@ RGBA_FIXES: dict[str, dict[str, str]] = {
     },
 }
 
+# Tighter dashboards in the sections view: Home Assistant leaves 32 px between
+# the columns and at the sides, and 24 px between the rows and at the top.
+# On wall displays that costs every column width; 8 px is HA's own value for
+# narrow screens.
+LAYOUT: dict[str, str] = {
+    "ha-view-sections-column-gap": "8px",
+    "ha-view-sections-row-gap": "8px",
+}
+
 # Everything except the primary color, which comes from the options.
 _STYLES: dict[str, dict[str, Any]] = {
     SEASON_HALLOWEEN: {
@@ -116,6 +125,7 @@ def build_themes(options: dict[str, Any]) -> dict[str, dict[str, Any]]:
         THEME_NAMES[SEASON_STANDARD]: {
             "primary-color": rgb_to_hex(opts[CONF_GENERAL][CONF_COLOR]),
             "accent-color": "#FF9800",
+            **LAYOUT,
             "modes": {
                 "light": {**RGBA_FIXES["light"]},
                 "dark": {**RGBA_FIXES["dark"]},
@@ -132,6 +142,7 @@ def build_themes(options: dict[str, Any]) -> dict[str, dict[str, Any]]:
             "lovelace-background": f'center / cover no-repeat fixed url("{background}")',
             "app-header-background-color": style["header"],
             "ha-card-border-radius": "16px",
+            **LAYOUT,
             "modes": {
                 "light": {
                     "ha-card-background": style["card_light"],

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- All themes, including the standard theme: dashboards in the sections view get tighter gaps. The space between the columns and at the sides shrinks from 32 px to 8 px, the space between the rows and at the top from 24 px to 8 px, so the columns become wider. On phones the sides were 8 px already; there only the space between the sections changes.
+
 ## 1.0.4
 
 - All themes, including the standard theme: divider, outline and shadow colors set as rgba(). Home Assistant ships these as 8-digit hex colors, whose transparency the WebView on Shelly Wall Displays (X2i, XL) ignores, so dividers and outlines showed up opaque. Values are Home Assistant's own defaults; other devices look the same as before.

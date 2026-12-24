@@ -50,6 +50,7 @@ Made for wall dashboards such as the Shelly Wall Display, but it works in every 
 
   When periods overlap, the first one wins: Birthday, New Year's Eve, Halloween, Christmas, Easter.
 - **Everything in the user interface.** Colours, periods and birthdays are set under **Configure**; no YAML to edit.
+- **Tighter dashboards.** In the sections view all themes leave 8 px between the columns, between the rows and at the edges instead of Home Assistant's 32 and 24 px, so the columns are wider.
 - **A mode switch** to keep one theme for a while, for example for a party.
 - **Sensors** for the active season, today's birthday and this year's Easter Sunday, for your own automations.
 - **Cleans up after itself.** Removing the integration also removes its theme file.
